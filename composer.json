@@ -1,0 +1,20 @@
+{
+    "name": "mirakmalsulton/llmsql",
+    "description": "Interface for interacting with SQL databases using LLM.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["sql", "ai", "llm", "database-natural-language"],
+    "autoload": {
+        "psr-4": {
+            "Mirakmalsulton\\LlmSql\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.4",
+        "guzzlehttp/guzzle": "^7.0",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    }
+}
