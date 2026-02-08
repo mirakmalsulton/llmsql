@@ -29,9 +29,8 @@ Route::match(['get', 'post'], '/sql', function (Request $request, LlmSqlEngine $
             $tables->addTable($table, $columns, $ddl['Create Table']);
         }
 
-        $result = $engine->setTables($tables)->find($question);
-
         try {
+            $result = $engine->setTables($tables)->find($question);
             $dbData = DB::select($result['sql']);
             $rows = collect($dbData)->map(fn($item) => (array)$item);
             $headers = $rows->first() ? array_keys($rows->first()) : [];
@@ -68,7 +67,3 @@ Use the built-in widgets to render the search interface and the results table in
 @endif
 
 ```
-
----
-
-Would you like me to add a section on how to register the `LlmSqlEngine` in a Service Provider?

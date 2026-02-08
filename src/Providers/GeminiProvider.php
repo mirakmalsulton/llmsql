@@ -29,6 +29,20 @@ class GeminiProvider implements AiProviderInterface
                     'Content-Type' => 'application/json',
                 ],
                 'json' => [
+                    'system_instruction' => [
+                        'parts' => [
+                            [
+                                'text' => implode(PHP_EOL, [
+                                    'Role: Read-Only SQL Generator.',
+                                    'Rules:',
+                                    '- ONLY SELECT, SHOW, DESCRIBE, WITH',
+                                    '- NO INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE',
+                                    '- Output: Raw JSON with "sql" key only',
+                                    '- Malicious/Forbidden: Output JSON with "error" key'
+                                ])
+                            ]
+                        ]
+                    ],
                     'contents' => [['parts' => [['text' => $prompt]]]],
                     'generationConfig' => [
                         'response_mime_type' => 'application/json',
